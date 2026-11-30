@@ -1,0 +1,52 @@
+---
+- name: Baseline OS Patching and SSH Security Hardening
+  hosts: aws_lab
+  become: true
+  vars:
+    ssh_config_path: /etc/ssh/sshd_config
+
+  tasks:
+    - name: Update all packages to the latest version
+      ansible.builtin.yum:
+        name: "*"
+        state: latest
+        update_cache: true
+      notify: Update packages
+
+    - name: Ensure SSH root login is disabled
+      ansible.builtin.lineinfile:
+        path: "{{ ssh_config_path }}"
+        regexp: '^#?PermitRootLogin'
+        line: 'PermitRootLogin no'
+      notify: Restart sshd
+
+    - name: Enforce SSH key-based authentication
+      ansible.builtin.lineinfile:
+        path: "{{ ssh_config_path }}"
+        regexp: '^#?PasswordAuthentication'
+        line: 'PasswordAuthentication no'
+      notify: Restart sshd
+
+    - name: Ensure firewalld is installed and running
+      ansible.builtin.service:
+        name: firewalld
+        state: started
+        enabled: true
+      notify: Start firewalld
+
+  handlers:
+    - name: Restart sshd
+      ansible.builtin.service:
+        name: sshd
+        state: restarted
+
+    - name: Update packages
+      ansible.builtin.yum:
+        name: "*"
+        state: latest
+
+    - name: Start firewalld
+      ansible.builtin.service:
+        name: firewalld
+        state: started
+        enabled: true
