@@ -45,7 +45,7 @@ resource "aws_instance" "lab_server" {
   ami                    = data.aws_ami.rocky9.id
   instance_type          = var.instance_type
   key_name               = var.key_name
-  vpc_security_group_ids = [aws_security_group.ssh_only.name]
+  vpc_security_group_ids = [aws_security_group.ssh_only.id]
 
   tags = {
     Name        = "IaC-Security-Lab-Node"

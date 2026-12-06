@@ -27,6 +27,11 @@
         line: 'PasswordAuthentication no'
       notify: Restart sshd
 
+    - name: Ensure firewalld is installed
+      ansible.builtin.dnf:
+        name: firewalld
+        state: present
+
     - name: Ensure firewalld is installed and running
       ansible.builtin.service:
         name: firewalld
