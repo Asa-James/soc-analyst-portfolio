@@ -1,0 +1,11 @@
+@timestamp,wazuh.agent.name,wazuh.integration.category,wazuh.integration.name,wazuh.rule.title,wazuh.rule.level
+"Dec 28, 2026 @ 14:59:02.539584228",win-target-01,system-activity,windows,Windows registry key or value modified - EC2AMAZ-PAI8UKM,low
+"Dec 28, 2026 @ 14:59:02.539584228",win-target-01,system-activity,windows,Registry Run key persistence set - HKU\S-1-5-21-3056486236-978855852-95751459-500\Software\Microsoft\Windows\CurrentVersion\RunNotification\LabTestUpdater,medium
+"Dec 28, 2026 @ 14:59:02.539584228",win-target-01,system-activity,windows,Run key or Winlogon autostart value set (Sysmon) - HKU\S-1-5-21-3056486236-978855852-95751459-500\Software\Microsoft\Windows\CurrentVersion\RunNotification\LabTestUpdater,medium
+"Dec 28, 2026 @ 14:58:42.462952293",win-target-01,system-activity,windows,Windows registry key or value modified - EC2AMAZ-PAI8UKM,low
+"Dec 28, 2026 @ 14:58:42.462952293",win-target-01,system-activity,windows,Registry Run key persistence set - HKU\S-1-5-21-3056486236-978855852-95751459-500\Software\Microsoft\Windows\CurrentVersion\Run\LabTestUpdater,medium
+"Dec 28, 2026 @ 14:58:42.462952293",win-target-01,system-activity,windows,Run key or Winlogon autostart value set (Sysmon) - HKU\S-1-5-21-3056486236-978855852-95751459-500\Software\Microsoft\Windows\CurrentVersion\Run\LabTestUpdater,medium
+"Dec 28, 2026 @ 14:57:32.258645930",win-target-01,system-activity,windows,Windows registry key or value modified - EC2AMAZ-PAI8UKM,low
+"Dec 28, 2026 @ 14:55:51.992861455",win-target-01,system-activity,windows,System service stopped - Software Protection,informational
+"Dec 28, 2026 @ 14:55:21.845592070",win-target-01,system-activity,windows,System service stopped - Microsoft Passport Container,informational
+"Dec 28, 2026 @ 14:55:21.845571871",win-target-01,system-activity,windows,System service started - Software Protection,informational

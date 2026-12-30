@@ -1,0 +1,3 @@
+@timestamp,wazuh.agent.name,wazuh.integration.category,wazuh.integration.name,wazuh.rule.title,wazuh.rule.level,check.mitre.tactic.id,check.mitre.subtechnique.id
+"Dec 28, 2026 @ 15:42:47.405145170",win-target-01,system-activity,windows,System service started - Network Setup Service,informational,,
+"Dec 28, 2026 @ 15:40:17.010170784",win-target-01,system-activity,windows,"Scheduled task created with schtasks.exe (Sysmon) - ""C:\Windows\system32\schtasks.exe"" /Create /TN LabTestHealthCheck /TR C:\Windows\System32\notepad.exe /SC ONCE /ST 23:59 /F",medium,,

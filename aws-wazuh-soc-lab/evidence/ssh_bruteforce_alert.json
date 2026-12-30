@@ -1,0 +1,157 @@
+{
+  "_index": ".ds-wazuh-findings-v5-system-activity-000001",
+  "_id": "a09-aVFCP0UWEsAIPk6dTw",
+  "_score": null,
+  "_source": {
+    "process": {
+      "name": "sshd",
+      "pid": 105934
+    },
+    "@timestamp": "2026-12-28T00:35:20.236126672Z",
+    "related": {
+      "hosts": [
+        "ip-10-10-1-70"
+      ],
+      "ip": [
+        "<REDACTED_CLIENT_IP>"
+      ],
+      "user": [
+        "invalidlabuser"
+      ]
+    },
+    "host": {
+      "hostname": "ip-10-10-1-70"
+    },
+    "wazuh": {
+      "cluster": {
+        "node": "node01",
+        "name": "wazuh"
+      },
+      "protocol": {
+        "location": "journald",
+        "queue": 49
+      },
+      "agent": {
+        "host": {
+          "hostname": "ip-10-10-1-70",
+          "os": {
+            "name": "Ubuntu",
+            "type": "linux",
+            "version": "24.04.5 LTS (Noble Numbat)",
+            "platform": "ubuntu"
+          },
+          "architecture": "x86_64"
+        },
+        "name": "ubuntu-target-02",
+        "groups": [
+          "default"
+        ],
+        "id": "002",
+        "version": "v5.0.0"
+      },
+      "integration": {
+        "name": "system-auth",
+        "decoders": [
+          "decoder/core-wazuh-message/0",
+          "decoder/syslog/0",
+          "decoder/system-auth/0"
+        ],
+        "category": "system-activity"
+      },
+      "rule": {
+        "level": "low",
+        "mitre": {
+          "technique": {
+            "name": [
+              "Network Service Discovery"
+            ],
+            "id": [
+              "T1046"
+            ]
+          },
+          "tactic": {
+            "name": [
+              "Discovery"
+            ],
+            "id": [
+              "TA0007"
+            ]
+          }
+        },
+        "id": "7ea5c859-c7c2-5ba9-bffa-fdf4f7aa2fda",
+        "title": "SSH connection closed before authentication - <REDACTED_CLIENT_IP>",
+        "tags": [
+          "low",
+          "linux",
+          "attack.discovery",
+          "attack.t1046"
+        ],
+        "status": "experimental"
+      },
+      "event": {
+        "id": "e7bca23d-f49c-4d78-83e4-75af58cd1014"
+      },
+      "space": {
+        "name": "standard"
+      }
+    },
+    "source": {
+      "geo": {
+        "continent_name": "North America",
+        "region_iso_code": "MI",
+        "city_name": "Detroit",
+        "country_iso_code": "US",
+        "timezone": "America/Detroit",
+        "country_name": "United States",
+        "continent_code": "NA",
+        "location": {
+          "lon": -83.2162,
+          "lat": 42.3575
+        },
+        "region_name": "Michigan",
+        "postal_code": "48228"
+      },
+      "as": {
+        "number": 7922,
+        "organization": {
+          "name": "Comcast Cable Communications, LLC"
+        }
+      },
+      "address": "<REDACTED_CLIENT_IP>",
+      "port": 35746,
+      "ip": "<REDACTED_CLIENT_IP>"
+    },
+    "event": {
+      "original": "Dec 28 00:35:16 ip-10-10-1-70 sshd[105934]: Connection closed by invalid user invalidlabuser <REDACTED_CLIENT_IP> port 35746 [preauth]",
+      "kind": "event",
+      "start": "2026-12-28T00:35:16.000Z",
+      "action": "connection-closed",
+      "index": ".ds-wazuh-events-v5-system-activity-000001",
+      "category": [
+        "network"
+      ],
+      "type": [
+        "connection",
+        "end"
+      ],
+      "dataset": "system-auth",
+      "doc_id": "GPVDwH7xu9qHGlbOf9Xtql285nc",
+      "outcome": "failure"
+    },
+    "message": "Connection closed by invalid user invalidlabuser <REDACTED_CLIENT_IP> port 35746 [preauth]",
+    "user": {
+      "name": "invalidlabuser"
+    }
+  },
+  "fields": {
+    "@timestamp": [
+      "2026-12-28T00:35:20.236126672Z"
+    ],
+    "event.start": [
+      "2026-12-28T00:35:16.000Z"
+    ]
+  },
+  "sort": [
+    1798418120236126700
+  ]
+}

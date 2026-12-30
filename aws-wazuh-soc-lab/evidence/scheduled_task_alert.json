@@ -1,0 +1,196 @@
+{
+  "_index": ".ds-wazuh-findings-v5-system-activity-000001",
+  "_id": "BUpyN0hYqXQsn62fb-CL6A",
+  "_score": null,
+  "_source": {
+    "process": {
+      "args": [
+        "\"C:\\Windows\\system32\\schtasks.exe\"",
+        "/Create",
+        "/TN",
+        "LabTestHealthCheck",
+        "/TR",
+        "C:\\Windows\\System32\\notepad.exe",
+        "/SC",
+        "ONCE",
+        "/ST",
+        "23:59",
+        "/F"
+      ],
+      "parent": {
+        "args": [
+          "\"C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell_ISE.exe\""
+        ],
+        "name": "powershell_ise.exe",
+        "pid": 3212,
+        "entity_id": "{a4260d76-b543-6b32-da0c-00000000ad02}",
+        "user": {
+          "name": "EC2AMAZ-PAI8UKM\\Administrator"
+        },
+        "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell_ise.exe",
+        "command_line": "\"C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell_ISE.exe\" "
+      },
+      "pe": {
+        "file_version": "10.0.20348.5866 (WinBuild.160101.0800)",
+        "product": "Microsoft® Windows® Operating System",
+        "imphash": "99DF5BE39D83F06B74592D27A3668278",
+        "description": "Task Scheduler Configuration Tool",
+        "original_file_name": "schtasks.exe",
+        "company": "Microsoft Corporation"
+      },
+      "name": "schtasks.exe",
+      "working_directory": "C:\\Users\\Administrator\\",
+      "pid": 4228,
+      "entity_id": "{a4260d76-c926-6b32-860d-00000000ad02}",
+      "executable": "C:\\Windows\\System32\\schtasks.exe",
+      "command_line": "\"C:\\Windows\\system32\\schtasks.exe\" /Create /TN LabTestHealthCheck /TR C:\\Windows\\System32\\notepad.exe /SC ONCE /ST 23:59 /F",
+      "hash": {
+        "sha256": "0B4910D54DC87A845ED4BF2295152074D9FEF7713386FA4EBF365DB648111278",
+        "md5": "2F1F4720CDEAA98A6327CFC3D57AB444"
+      }
+    },
+    "@timestamp": "2026-12-28T20:40:17.010170784Z",
+    "related": {
+      "user": [
+        "Administrator"
+      ],
+      "hash": [
+        "2F1F4720CDEAA98A6327CFC3D57AB444",
+        "0B4910D54DC87A845ED4BF2295152074D9FEF7713386FA4EBF365DB648111278",
+        "99DF5BE39D83F06B74592D27A3668278"
+      ]
+    },
+    "log": {
+      "level": "information"
+    },
+    "host": {
+      "name": "EC2AMAZ-PAI8UKM"
+    },
+    "wazuh": {
+      "cluster": {
+        "node": "node01",
+        "name": "wazuh"
+      },
+      "protocol": {
+        "location": "EventChannel",
+        "queue": 102
+      },
+      "agent": {
+        "host": {
+          "hostname": "EC2AMAZ-PAI8UKM",
+          "os": {
+            "name": "Microsoft Windows Server 2022 Datacenter",
+            "type": "windows",
+            "version": "10.0.20348.6019",
+            "platform": "windows"
+          },
+          "architecture": "x86_64"
+        },
+        "name": "win-target-01",
+        "groups": [
+          "default"
+        ],
+        "id": "001",
+        "version": "v5.0.0"
+      },
+      "integration": {
+        "name": "windows",
+        "decoders": [
+          "decoder/core-wazuh-message/0",
+          "decoder/windows-event/0",
+          "decoder/windows-sysmon/0"
+        ],
+        "category": "system-activity"
+      },
+      "rule": {
+        "level": "medium",
+        "mitre": {
+          "technique": {
+            "name": [
+              "Scheduled Task/Job"
+            ],
+            "id": [
+              "T1053"
+            ]
+          },
+          "subtechnique": {
+            "name": [
+              "Scheduled Task"
+            ],
+            "id": [
+              "T1053.005"
+            ]
+          },
+          "tactic": {
+            "name": [
+              "Execution",
+              "Persistence",
+              "Privilege Escalation"
+            ],
+            "id": [
+              "TA0002",
+              "TA0003",
+              "TA0004"
+            ]
+          }
+        },
+        "id": "e2643007-d130-58a2-a54d-1f42826abfd5",
+        "title": "Scheduled task created with schtasks.exe (Sysmon) - \"C:\\Windows\\system32\\schtasks.exe\" /Create /TN LabTestHealthCheck /TR C:\\Windows\\System32\\notepad.exe /SC ONCE /ST 23:59 /F",
+        "tags": [
+          "medium",
+          "windows-sysmon",
+          "attack.execution",
+          "attack.persistence",
+          "attack.privilege-escalation",
+          "attack.t1053",
+          "attack.t1053.005"
+        ],
+        "status": "experimental"
+      },
+      "event": {
+        "id": "70213cae-6159-4aa4-867f-d1c9f95e278b"
+      },
+      "space": {
+        "name": "standard"
+      }
+    },
+    "rule": {
+      "name": "-"
+    },
+    "event": {
+      "reason": "IntegrityLevel=High LogonId=0x191875 LogonGuid={a4260d76-455c-6b2c-7518-190000000000} TerminalSessionId=2",
+      "original": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'><System><Provider Name='Microsoft-Windows-Sysmon' Guid='{5770385f-c22a-43e0-bf4c-06f5698ffbd9}'/><EventID>1</EventID><Version>5</Version><Level>4</Level><Task>1</Task><Opcode>0</Opcode><Keywords>0x8000000000000000</Keywords><TimeCreated SystemTime='2026-12-28T20:40:06.0623675Z'/><EventRecordID>2438</EventRecordID><Correlation/><Execution ProcessID='2604' ThreadID='4896'/><Channel>Microsoft-Windows-Sysmon/Operational</Channel><Computer>EC2AMAZ-PAI8UKM</Computer><Security UserID='S-1-5-18'/></System><EventData><Data Name='RuleName'>-</Data><Data Name='UtcTime'>2026-12-28 20:40:06.030</Data><Data Name='ProcessGuid'>{a4260d76-c926-6b32-860d-00000000ad02}</Data><Data Name='ProcessId'>4228</Data><Data Name='Image'>C:\\Windows\\System32\\schtasks.exe</Data><Data Name='FileVersion'>10.0.20348.5866 (WinBuild.160101.0800)</Data><Data Name='Description'>Task Scheduler Configuration Tool</Data><Data Name='Product'>Microsoft® Windows® Operating System</Data><Data Name='Company'>Microsoft Corporation</Data><Data Name='OriginalFileName'>schtasks.exe</Data><Data Name='CommandLine'>\"C:\\Windows\\system32\\schtasks.exe\" /Create /TN LabTestHealthCheck /TR C:\\Windows\\System32\\notepad.exe /SC ONCE /ST 23:59 /F</Data><Data Name='CurrentDirectory'>C:\\Users\\Administrator\\</Data><Data Name='User'>EC2AMAZ-PAI8UKM\\Administrator</Data><Data Name='LogonGuid'>{a4260d76-455c-6b2c-7518-190000000000}</Data><Data Name='LogonId'>0x191875</Data><Data Name='TerminalSessionId'>2</Data><Data Name='IntegrityLevel'>High</Data><Data Name='Hashes'>MD5=2F1F4720CDEAA98A6327CFC3D57AB444,SHA256=0B4910D54DC87A845ED4BF2295152074D9FEF7713386FA4EBF365DB648111278,IMPHASH=99DF5BE39D83F06B74592D27A3668278</Data><Data Name='ParentProcessGuid'>{a4260d76-b543-6b32-da0c-00000000ad02}</Data><Data Name='ParentProcessId'>3212</Data><Data Name='ParentImage'>C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell_ise.exe</Data><Data Name='ParentCommandLine'>\"C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell_ISE.exe\" </Data><Data Name='ParentUser'>EC2AMAZ-PAI8UKM\\Administrator</Data></EventData></Event>",
+      "code": "1",
+      "kind": "event",
+      "start": "2026-12-28T20:40:06.0623675Z",
+      "action": "started",
+      "index": ".ds-wazuh-events-v5-system-activity-000001",
+      "type": [
+        "start"
+      ],
+      "category": [
+        "process"
+      ],
+      "dataset": "sysmon",
+      "doc_id": "GPWFgWXptFYX3VkvGqJnox9aZmg",
+      "outcome": "success"
+    },
+    "message": "Process Create",
+    "user": {
+      "domain": "EC2AMAZ-PAI8UKM",
+      "name": "Administrator",
+      "id": "S-1-5-18"
+    }
+  },
+  "fields": {
+    "@timestamp": [
+      "2026-12-28T20:40:17.010170784Z"
+    ],
+    "event.start": [
+      "2026-12-28T20:40:06.062Z"
+    ]
+  },
+  "sort": [
+    1798490417010171000
+  ]
+}

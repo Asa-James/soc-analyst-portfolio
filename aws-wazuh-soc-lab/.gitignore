@@ -1,0 +1,22 @@
+# Terraform local state and variables
+*.tfstate
+*.tfstate.*
+*.tfvars
+.terraform/
+.terraform.lock.hcl
+
+# SSH keys and credentials
+*.pem
+*.key
+id_rsa*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+
+# Ansible files
+ansible/vars_lab.yml
+ansible/inventory.ini
+ansible/vars_lab.yml
+ansible/hosts.local.ini
+*.tfstate*

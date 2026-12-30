@@ -1,0 +1,161 @@
+{
+  "_index": ".ds-wazuh-findings-v5-system-activity-000001",
+  "_id": "uN7VtVQVrvb51HehWznC8Q",
+  "_score": null,
+  "_source": {
+    "process": {
+      "name": "useradd",
+      "pid": 107443
+    },
+    "@timestamp": "2026-12-28T02:15:12.188532979Z",
+    "related": {
+      "hosts": [
+        "ip-10-10-1-70"
+      ],
+      "user": [
+        "labtestuser"
+      ]
+    },
+    "host": {
+      "hostname": "ip-10-10-1-70"
+    },
+    "wazuh": {
+      "cluster": {
+        "node": "node01",
+        "name": "wazuh"
+      },
+      "protocol": {
+        "location": "journald",
+        "queue": 49
+      },
+      "agent": {
+        "host": {
+          "hostname": "ip-10-10-1-70",
+          "os": {
+            "name": "Ubuntu",
+            "type": "linux",
+            "version": "24.04.5 LTS (Noble Numbat)",
+            "platform": "ubuntu"
+          },
+          "architecture": "x86_64"
+        },
+        "name": "ubuntu-target-02",
+        "groups": [
+          "default"
+        ],
+        "id": "002",
+        "version": "v5.0.0"
+      },
+      "integration": {
+        "name": "system-auth",
+        "decoders": [
+          "decoder/core-wazuh-message/0",
+          "decoder/syslog/0",
+          "decoder/system-auth/0"
+        ],
+        "category": "system-activity"
+      },
+      "rule": {
+        "level": "low",
+        "compliance": {
+          "pci_dss": [
+            "10.2.1.5"
+          ],
+          "nis2": [
+            "IR-11.5",
+            "IR-3.2"
+          ],
+          "fedramp": [
+            "AC-2(4)"
+          ],
+          "nist_800_53": [
+            "AC-2(4)"
+          ]
+        },
+        "mitre": {
+          "technique": {
+            "name": [
+              "Create Account"
+            ],
+            "id": [
+              "T1136"
+            ]
+          },
+          "subtechnique": {
+            "name": [
+              "Local Account",
+              "Cloud Account"
+            ],
+            "id": [
+              "T1136.001",
+              "T1136.003"
+            ]
+          },
+          "tactic": {
+            "name": [
+              "Persistence"
+            ],
+            "id": [
+              "TA0003"
+            ]
+          }
+        },
+        "id": "2353d6c7-48d8-5386-9965-31dc2c0c9929",
+        "title": "New user account created",
+        "tags": [
+          "low",
+          "normalized-identity",
+          "attack.persistence",
+          "attack.t1136",
+          "attack.t1136.001",
+          "attack.t1136.003"
+        ],
+        "status": "stable"
+      },
+      "event": {
+        "id": "4cae8563-1db0-4b71-8eb1-8a612fcbdc7a"
+      },
+      "space": {
+        "name": "standard"
+      }
+    },
+    "event": {
+      "original": "Dec 28 02:15:05 ip-10-10-1-70 useradd[107443]: new user: name=labtestuser, UID=1001, GID=1001, home=/home/labtestuser, shell=/bin/bash, from=/dev/pts/2",
+      "kind": "event",
+      "start": "2026-12-28T02:15:05.000Z",
+      "action": "user-created",
+      "index": ".ds-wazuh-events-v5-system-activity-000001",
+      "category": [
+        "iam"
+      ],
+      "type": [
+        "user",
+        "creation"
+      ],
+      "dataset": "system-auth",
+      "doc_id": "GPVJM5q-fkWHGlbOf9Xtql285nc",
+      "outcome": "success"
+    },
+    "message": "new user: name=labtestuser, UID=1001, GID=1001, home=/home/labtestuser, shell=/bin/bash, from=/dev/pts/2",
+    "user": {
+      "target": {
+        "name": "labtestuser",
+        "id": "1001"
+      }
+    },
+    "group": {
+      "id": "1001"
+    }
+  },
+  "fields": {
+    "@timestamp": [
+      "2026-12-28T02:15:12.188532979Z"
+    ],
+    "event.start": [
+      "2026-12-28T02:15:05.000Z"
+    ]
+  },
+  "sort": [
+    1798424112188533000
+  ]
+}

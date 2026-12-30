@@ -1,0 +1,4 @@
+@timestamp,wazuh.agent.name,wazuh.integration.category,wazuh.integration.name,wazuh.rule.title,wazuh.rule.level
+"Dec 28, 2026 @ 14:29:08.291622060",win-target-01,system-activity,windows,Local accounts listed with net user (Sysmon) - net.exe by SYSTEM,low
+"Dec 28, 2026 @ 14:29:08.291620702",win-target-01,system-activity,windows,Local accounts listed with net user (Sysmon) - net.exe by SYSTEM,low
+"Dec 28, 2026 @ 14:28:58.225049448",win-target-01,system-activity,windows,System service started - Windows Modules Installer,informational

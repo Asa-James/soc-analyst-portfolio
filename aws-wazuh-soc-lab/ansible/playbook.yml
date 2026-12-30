@@ -1,0 +1,43 @@
+---
+- name: Configure Linux Endpoint Monitoring (auditd + FIM)
+  hosts: linux_endpoints
+  become: true
+  tasks:
+    - name: Update apt cache and install auditd and curl
+      apt:
+        name:
+          - auditd
+          - audispd-plugins
+          - curl
+        update_cache: true
+        state: present
+
+    - name: Ensure auditd service is enabled and running
+      service:
+        name: auditd
+        state: started
+        enabled: true
+
+    - name: Create lab test directory for FIM
+      file:
+        path: /opt/labtest
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Add baseline auditd rules
+      copy:
+        dest: /etc/audit/rules.d/soc-lab.rules
+        mode: "0640"
+        content: |
+          # Monitor /opt/labtest for file changes
+          -w /opt/labtest -p rwxa -k soc_lab_fim
+          -w /etc/crontab -p wa -k soc_lab_cron
+      notify: Restart auditd
+
+  handlers:
+    - name: Restart auditd
+      service:
+        name: auditd
+        state: restarted
